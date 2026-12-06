@@ -32,6 +32,22 @@ if "SUMO_HOME" not in os.environ:
     except ImportError:
         pass
 import sumolib  # noqa: E402
+
+
+def sumo_diagnosis(binary: str) -> str:
+    """Run `sumo --version` and return what went wrong, for a readable error in the app."""
+    import subprocess
+    try:
+        r = subprocess.run([binary, "--version"], capture_output=True, text=True, timeout=20)
+    except FileNotFoundError:
+        return f"SUMO binary not found at {binary}. Install it with: pip install eclipse-sumo"
+    except Exception as e:  # noqa: BLE001
+        return f"Running {binary} failed: {e}"
+    if r.returncode == 0:
+        return "SUMO itself runs, so check the network/route files."
+    err = (r.stderr or r.stdout or "").strip().splitlines()
+    hint = " On Linux/Streamlit Cloud add packages.txt (libgl1, libx11-6, libxext6, libxrender1)." if "lib" in " ".join(err) else ""
+    return "SUMO error: " + (err[-1] if err else f"exit code {r.returncode}") + hint
 import traci  # noqa: E402
 import traci.constants as tc  # noqa: E402
 
@@ -300,7 +316,10 @@ class TrafficEnv:
             "--time-to-teleport", "300", "--waiting-time-memory", "1000",
             "--collision.action", "warn", "--ignore-route-errors", "true",
         ]
-        traci.start(cmd, label=self.label, verbose=False)
+        try:
+            traci.start(cmd, label=self.label, verbose=False)
+        except Exception as e:
+            raise RuntimeError(f"SUMO did not start ({e}). {sumo_diagnosis(binary)}") from None
         self.conn = traci.getConnection(self.label)
         for l in self.in_lanes + self.out_lanes:
             self.conn.lane.subscribe(l, LANE_VARS)
