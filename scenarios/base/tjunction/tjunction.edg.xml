@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<edges>
+  <edge from="W" to="C" numLanes="2" speed="13.89" sidewalkWidth="3.0" id="W2C" />
+  <edge from="C" to="W" numLanes="2" speed="13.89" sidewalkWidth="3.0" id="C2W" />
+  <edge from="E" to="C" numLanes="2" speed="13.89" sidewalkWidth="3.0" id="E2C" />
+  <edge from="C" to="E" numLanes="2" speed="13.89" sidewalkWidth="3.0" id="C2E" />
+  <edge from="S" to="C" numLanes="1" speed="13.89" sidewalkWidth="3.0" id="S2C" />
+  <edge from="C" to="S" numLanes="1" speed="13.89" sidewalkWidth="3.0" id="C2S" />
+</edges>

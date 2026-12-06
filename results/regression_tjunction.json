@@ -1,0 +1,86 @@
+{
+  "features": [
+    "green_elapsed",
+    "A1_count",
+    "A1_halted",
+    "A1_speed",
+    "A1_max_wait",
+    "A2_count",
+    "A2_halted",
+    "A2_speed",
+    "A2_max_wait",
+    "A3_count",
+    "A3_halted",
+    "A3_speed",
+    "A3_max_wait",
+    "total_halted",
+    "total_count",
+    "ambulance_near",
+    "peds_waiting",
+    "halted_lag1",
+    "halted_lag2",
+    "count_change_30s",
+    "phase_0",
+    "phase_1"
+  ],
+  "n_train": 28727,
+  "n_test": 14341,
+  "target": "queue_in_30s",
+  "models": {
+    "Persistence (no ML)": {
+      "MAE": 6.283731957325152,
+      "RMSE": 8.743567270938964,
+      "R2": 0.8071652568939163
+    },
+    "Linear Regression": {
+      "MAE": 4.538121898216265,
+      "RMSE": 6.277561423228975,
+      "R2": 0.9005991922212249
+    },
+    "Random Forest": {
+      "MAE": 4.324009653753067,
+      "RMSE": 6.183064708287494,
+      "R2": 0.9035692476117716
+    },
+    "Gradient Boosting": {
+      "MAE": 4.257304565693557,
+      "RMSE": 6.072176952129447,
+      "R2": 0.9069970316105636
+    }
+  },
+  "lr_coefficients": {
+    "A1_count": 8.0322,
+    "total_count": 6.9647,
+    "A2_count": 4.3178,
+    "halted_lag2": -3.5304,
+    "halted_lag1": -2.7504,
+    "A1_halted": 2.1148,
+    "total_halted": 1.6859,
+    "A3_count": 1.6709,
+    "A3_max_wait": -1.1636,
+    "A2_max_wait": 0.8338,
+    "A1_speed": 0.765,
+    "count_change_30s": -0.5968,
+    "A2_halted": 0.5928,
+    "A3_halted": -0.2459,
+    "A1_max_wait": 0.2162
+  },
+  "best_model": "Gradient Boosting",
+  "rf_importance": {
+    "total_count": 0.9024,
+    "A3_speed": 0.0115,
+    "A2_max_wait": 0.0104,
+    "A3_max_wait": 0.0097,
+    "A1_count": 0.0073,
+    "A3_count": 0.007,
+    "A2_count": 0.0067,
+    "A1_speed": 0.006,
+    "halted_lag2": 0.005,
+    "A2_speed": 0.0049,
+    "green_elapsed": 0.0047,
+    "A1_max_wait": 0.0047,
+    "count_change_30s": 0.0043,
+    "A1_halted": 0.004,
+    "total_halted": 0.0028
+  }
+}

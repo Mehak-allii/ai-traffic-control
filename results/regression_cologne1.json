@@ -1,0 +1,96 @@
+{
+  "features": [
+    "green_elapsed",
+    "A1_count",
+    "A1_halted",
+    "A1_speed",
+    "A1_max_wait",
+    "A2_count",
+    "A2_halted",
+    "A2_speed",
+    "A2_max_wait",
+    "A3_count",
+    "A3_halted",
+    "A3_speed",
+    "A3_max_wait",
+    "A4_count",
+    "A4_halted",
+    "A4_speed",
+    "A4_max_wait",
+    "total_halted",
+    "total_count",
+    "ambulance_near",
+    "peds_waiting",
+    "halted_lag1",
+    "halted_lag2",
+    "count_change_30s",
+    "phase_0",
+    "phase_1",
+    "phase_2",
+    "phase_3",
+    "phase_4",
+    "phase_5",
+    "phase_6",
+    "phase_7"
+  ],
+  "n_train": 27577,
+  "n_test": 13747,
+  "target": "queue_in_30s",
+  "models": {
+    "Persistence (no ML)": {
+      "MAE": 11.382337964646831,
+      "RMSE": 15.144263951481364,
+      "R2": 0.7026129845711007
+    },
+    "Linear Regression": {
+      "MAE": 8.49556350182007,
+      "RMSE": 10.977393900567874,
+      "R2": 0.8437485133934601
+    },
+    "Random Forest": {
+      "MAE": 7.523632185629291,
+      "RMSE": 9.946882603120383,
+      "R2": 0.8717079791799431
+    },
+    "Gradient Boosting": {
+      "MAE": 7.175671434056982,
+      "RMSE": 9.526338521362225,
+      "R2": 0.8823267679675977
+    }
+  },
+  "lr_coefficients": {
+    "A1_count": 12.8661,
+    "total_count": 11.7954,
+    "A2_count": 8.8945,
+    "halted_lag2": -6.1624,
+    "A3_count": 5.5538,
+    "A2_halted": -5.1884,
+    "halted_lag1": -4.8007,
+    "A1_halted": 3.6302,
+    "A4_count": 3.0833,
+    "A3_halted": 2.8413,
+    "A1_max_wait": -1.9743,
+    "total_halted": 1.3952,
+    "green_elapsed": 1.0989,
+    "phase_1": -1.0628,
+    "phase_2": -1.0251
+  },
+  "best_model": "Gradient Boosting",
+  "rf_importance": {
+    "total_count": 0.8771,
+    "phase_6": 0.0114,
+    "A1_count": 0.0105,
+    "phase_2": 0.0105,
+    "A3_count": 0.0083,
+    "A1_max_wait": 0.0078,
+    "A2_speed": 0.006,
+    "A4_max_wait": 0.006,
+    "A2_max_wait": 0.0054,
+    "A3_max_wait": 0.0048,
+    "A2_count": 0.0046,
+    "A2_halted": 0.0044,
+    "count_change_30s": 0.0044,
+    "A1_halted": 0.0043,
+    "A1_speed": 0.0036
+  }
+}
